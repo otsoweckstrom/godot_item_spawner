@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://btkce6mlt0kh2"]
+
+[ext_resource type="PackedScene" uid="uid://b3jq4c8xm5n6p" path="res://scenes/CabinRoom.tscn" id="1_7kj8m"]
+[ext_resource type="Script" path="res://scripts/Spawner.gd" id="2_n7x4k"]
+[ext_resource type="PackedScene" uid="uid://bgkhx6i1tgq8k" path="res://objects/Chair.tscn" id="3_8n9l5"]
+[ext_resource type="PackedScene" uid="uid://c2yb8xk7n8jhm" path="res://objects/Table.tscn" id="4_p2q6r"]
+
+[node name="Main" type="Node3D"]
+
+[node name="CabinRoom" parent="." instance=ExtResource("1_7kj8m")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 5, 5, 5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 5, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("2_n7x4k")
+spawnables = Array[PackedScene]([ExtResource("3_8n9l5"), ExtResource("4_p2q6r")])
+spawn_points = Array[NodePath]([NodePath("../CabinRoom/SpawnPoints/SpawnPoint1"), NodePath("../CabinRoom/SpawnPoints/SpawnPoint2"), NodePath("../CabinRoom/SpawnPoints/SpawnPoint3")])
