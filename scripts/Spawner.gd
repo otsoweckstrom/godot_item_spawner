@@ -24,7 +24,7 @@ func spawn_random():
 	obj.global_transform.origin = point.global_transform.origin
 	
 	# Add slight randomization to position and rotation
-	obj.global_transform.origin += Vector3(randf_range(-0.5, 0.5), 0, randf_range(-0.5, 0.5))
+	obj.global_transform.origin += Vector3(randf_range(-1, 1), 3, randf_range(-0.5, 0.5))
 	obj.rotation.y = randf_range(0, TAU)
 	
 	get_parent().add_child(obj)
