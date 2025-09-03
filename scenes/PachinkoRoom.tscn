@@ -1,0 +1,286 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmm4uy5j2kxcp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(6, 0.105, 5.395)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_woka1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(6, 0.1, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.9, 0.7, 0.3, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_woka1"]
+
+[node name="PachinkoRoom" type="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.774746)
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.655, 0, 0, 0, -7.2342345e-08, -1.655, 0, 1.655, -7.2342345e-08, 0.14, 1.5, -5.2929993)
+mesh = SubResource("BoxMesh_1")
+
+[node name="FrontWallCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(8.905, 0, 0, 0, 6.73, 0, 0, 0, 1.92, 0.08, 2.785, -3.8192406)
+shape = SubResource("BoxShape3D_woka1")
+
+[node name="BackWallCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(8.905, 0, 0, 0, 6.73, 0, 0, 0, 1.92, 0.08, 2.785, -6.184107)
+shape = SubResource("BoxShape3D_woka1")
+
+[node name="LeftWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -3.02, 3, -1.9300156)
+mesh = SubResource("BoxMesh_1")
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3, 3, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="RightWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 3, 3, -1.9300156)
+visible = false
+mesh = SubResource("BoxMesh_1")
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3, 3, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Pegs" type="Node3D" parent="."]
+transform = Transform3D(1.065, 0, 0, 0, 1.12, 0, 0, 0, 1.691, 0, -0.4989239, -4.9626713)
+
+[node name="Peg1" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -1, 4.873968, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg1"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg1"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg2" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 1, 4.893937, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg2"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg2"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg3" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.3839593, 4.2508283, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg3"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg3"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg4" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 2.4238293, 2.8575013, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg4"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg4"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg5" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -1.8690709, 2.2092586, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg5"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg5"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg6" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 1.5, 2.2092586, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg6"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg6"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg7" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 2.2947612, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg7"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Pegs/Peg7"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg8" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.616109, 1.4513832, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg8"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg8"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg9" type="StaticBody3D" parent="Pegs"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 2.4229531, 1.2092583, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs/Peg9"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs/Peg9"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Pegs2" type="Node3D" parent="."]
+transform = Transform3D(-1.1338918, -0.028913692, 0, 0.028913697, -1.2540319, 0, 0, 0, 2.8594806, 0.074494004, 8.427042, -5.0979004)
+
+[node name="Peg1" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg1"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg1"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg2" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg2"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg2"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg3" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg3"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg3"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg4" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg4"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg4"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg5" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg5"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg5"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg6" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(0.99999994, -1.8626451e-09, 0, 0, 1, 0, 0, 0, 1, 1.4968451, 3.6237245, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg6"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg6"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg7" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg7"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Pegs2/Peg7"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg8" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg8"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg8"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Peg9" type="StaticBody3D" parent="Pegs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pegs2/Peg9"]
+transform = Transform3D(1.6100001, 0, 0, 0, 1.6100001, 0, 0, 0, 1.61, 0, 0, -0.019503593)
+mesh = SubResource("CylinderMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pegs2/Peg9"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_woka1")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.9300156)
+mesh = SubResource("BoxMesh_1")
+
+[node name="BottomCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="DropPoint" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)

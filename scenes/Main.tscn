@@ -1,27 +1,24 @@
-[gd_scene load_steps=5 format=3 uid="uid://btkce6mlt0kh2"]
+[gd_scene load_steps=4 format=3 uid="uid://btkce6mlt0kh2"]
 
-[ext_resource type="PackedScene" uid="uid://b3jq4c8xm5n6p" path="res://scenes/CabinRoom.tscn" id="1_7kj8m"]
+[ext_resource type="PackedScene" uid="uid://cmm4uy5j2kxcp" path="res://scenes/PachinkoRoom.tscn" id="1_pachinko"]
 [ext_resource type="Script" uid="uid://hgyrjpr5j776" path="res://scripts/Spawner.gd" id="2_n7x4k"]
-[ext_resource type="PackedScene" uid="uid://bgkhx6i1tgq8k" path="res://objects/Chair.tscn" id="3_8n9l5"]
-[ext_resource type="PackedScene" uid="uid://c2yb8xk7n8jhm" path="res://objects/Table.tscn" id="4_p2q6r"]
+[ext_resource type="PackedScene" uid="uid://bx7n2m8lap3q4" path="res://objects/PachinkoBall.tscn" id="3_ball"]
 
 [node name="Main" type="Node3D"]
 
-[node name="CabinRoom" parent="." instance=ExtResource("1_7kj8m")]
+[node name="PachinkoRoom" parent="." instance=ExtResource("1_pachinko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.080349445, -3.8103385, -3.234568)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1.0000002, 0, 0, 0, 0.7604061, 0.6494481, 0, -0.6494481, 0.7604061, 0, 5.085, 6.275)
-fov = 76.8
-near = 0.391
-far = 4101.15
+transform = Transform3D(1, 0, 0, 0, 0.94832367, 0.31730464, 0, -0.31730464, 0.94832367, 0, 2.203, -4.013)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.4519385, 0.88620436, -0.10194856, -0.39823854, 0.3027025, 0.8658968, 0.7982216, -0.35073224, 0.4897236, 1.818, 2.656, -0.105)
-light_angular_distance = 90.0
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 8, 0)
+light_energy = 0.8
 shadow_enabled = true
 
 [node name="Spawner" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3678933, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.043789, -5.825864)
 script = ExtResource("2_n7x4k")
-spawnables = Array[PackedScene]([ExtResource("3_8n9l5"), ExtResource("4_p2q6r")])
-spawn_points = Array[NodePath]([NodePath("../CabinRoom/SpawnPoints/SpawnPoint1"), NodePath("../CabinRoom/SpawnPoints/SpawnPoint2"), NodePath("../CabinRoom/SpawnPoints/SpawnPoint3")])
+spawnables = Array[PackedScene]([ExtResource("3_ball")])
+spawn_points = Array[NodePath]([NodePath("../PachinkoRoom/SpawnPoints/DropPoint")])
